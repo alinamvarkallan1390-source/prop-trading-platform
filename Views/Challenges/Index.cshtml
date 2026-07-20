@@ -1,0 +1,85 @@
+@model PropTrading.Web.ViewModels.ChallengesPageViewModel
+@{
+    ViewData["Title"] = "پلن‌های چالش تامین سرمایه | PropRaiser";
+}
+
+<section class="py-5">
+    <div class="container py-4">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="badge-glow mb-2">انتخاب حساب</span>
+            <h1 class="display-5 fw-extrabold text-white mb-3">پلن‌های چالش تامین سرمایه ترید</h1>
+            <p class="text-muted fs-5 max-w-xl mx-auto" style="max-width: 750px;">تمامی چالش‌ها بدون محدودیت زمانی، همراه با عودت ۱۰۰٪ هزینه ثبت نام پس از قبولی در فاز ۲ ارائه می‌شوند.</p>
+        </div>
+
+        <!-- Plan Grid -->
+        <div class="row g-4 mb-5">
+            @foreach (var plan in Model.Challenges)
+            {
+                <div class="col-lg-4 col-md-6" data-aos="fade-up">
+                    <div class="glass-card plan-card h-100 d-flex flex-column justify-content-between p-4 @(plan.AccountSize == 100000 ? "featured" : "")">
+                        @if (plan.AccountSize == 100000)
+                        {
+                            <div class="featured-ribbon">پیشنهاد ویژه</div>
+                        }
+
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h3 class="fw-bold text-white mb-0">@plan.Name</h3>
+                                <span class="badge bg-dark text-cyan border border-cyan px-3 py-2 fs-6">$@plan.AccountSize.ToString("N0")</span>
+                            </div>
+
+                            <div class="mb-4">
+                                <span class="display-5 fw-extrabold text-white">$@plan.Price.ToString("N0")</span>
+                                <span class="text-muted small">/ پرداخت یک‌باره</span>
+                            </div>
+
+                            <hr class="border-secondary mb-4" />
+
+                            <ul class="list-unstyled d-flex flex-column gap-2.5 text-muted small mb-4">
+                                <li class="d-flex justify-content-between py-1 border-bottom border-secondary border-opacity-25">
+                                    <span>هدف سود فاز اول (۸٪):</span>
+                                    <strong class="text-cyan">$@((plan.AccountSize * 0.08m).ToString("N0"))</strong>
+                                </li>
+                                <li class="d-flex justify-content-between py-1 border-bottom border-secondary border-opacity-25">
+                                    <span>هدف سود فاز دوم (۵٪):</span>
+                                    <strong class="text-cyan">$@((plan.AccountSize * 0.05m).ToString("N0"))</strong>
+                                </li>
+                                <li class="d-flex justify-content-between py-1 border-bottom border-secondary border-opacity-25">
+                                    <span>حداکثر افت کلی ۱۰٪ (Drawdown):</span>
+                                    <strong class="text-danger">$@((plan.AccountSize * 0.10m).ToString("N0"))</strong>
+                                </li>
+                                <li class="d-flex justify-content-between py-1 border-bottom border-secondary border-opacity-25">
+                                    <span>حداکثر ضرر روزانه ۵٪:</span>
+                                    <strong class="text-warning">$@((plan.AccountSize * 0.05m).ToString("N0"))</strong>
+                                </li>
+                                <li class="d-flex justify-content-between py-1 border-bottom border-secondary border-opacity-25">
+                                    <span>مدت زمان:</span>
+                                    <strong class="text-white">@plan.TradingPeriod</strong>
+                                </li>
+                                <li class="d-flex justify-content-between py-1 border-bottom border-secondary border-opacity-25">
+                                    <span>تقسیم سود (Profit Split):</span>
+                                    <strong class="text-success">@plan.ProfitSplit</strong>
+                                </li>
+                            </ul>
+
+                            <h6 class="text-white fw-bold mb-2 fs-7">ویژگی‌های انحصاری:</h6>
+                            <ul class="list-unstyled d-flex flex-column gap-1 text-muted small mb-4">
+                                @foreach (var feat in plan.Features)
+                                {
+                                    <li class="d-flex align-items-center gap-2">
+                                        <i class="fas fa-check-circle text-success fs-7"></i>
+                                        <span>@feat</span>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+
+                        <button onclick="selectChallengePlan('@plan.Id', '@plan.Name', '@plan.Price')" class="btn btn-cyan w-100 py-3 fw-bold mt-2">
+                            <i class="fas fa-shopping-cart me-2"></i> ثبت سفارش @plan.Name
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>

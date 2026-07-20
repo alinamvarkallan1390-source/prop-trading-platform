@@ -1,0 +1,134 @@
+[
+  {
+    "Id": "plan-5k",
+    "Name": "چالش ۵,۰۰۰ دلاری",
+    "AccountSize": 5000,
+    "Price": 49,
+    "ProfitTargetPhase1": 8.0,
+    "ProfitTargetPhase2": 5.0,
+    "MaxDrawdown": 10.0,
+    "MaxDailyLoss": 5.0,
+    "TradingPeriod": "بدون محدودیت زمان",
+    "ProfitSplit": "۸۰٪ تا ۹۰٪",
+    "Leverage": "1:100",
+    "MinTradingDays": 0,
+    "IsActive": true,
+    "Features": [
+      "ممیزی خودکار سرور ۲۴/۷",
+      "بدون محدودیت زمانی در فازها",
+      "امکان معامله اخبار بازار",
+      "نگهداری پوزیشن در آخر هفته",
+      "پشتیبانی اختصاسی آنلاین"
+    ]
+  },
+  {
+    "Id": "plan-10k",
+    "Name": "چالش ۱۰,۰۰۰ دلاری",
+    "AccountSize": 10000,
+    "Price": 99,
+    "ProfitTargetPhase1": 8.0,
+    "ProfitTargetPhase2": 5.0,
+    "MaxDrawdown": 10.0,
+    "MaxDailyLoss": 5.0,
+    "TradingPeriod": "بدون محدودیت زمان",
+    "ProfitSplit": "۸۵٪ تا ۹۰٪",
+    "Leverage": "1:100",
+    "MinTradingDays": 0,
+    "IsActive": true,
+    "Features": [
+      "پرداخت اولین سود تنها پس از ۱۴ روز",
+      "بدون قوانین پیچیده معاملاتی",
+      "مجاز بودن اکسپرت (EA) و اسکالپ",
+      "تقسیم سود تا ۹۰ درصد",
+      "پشتیبانی اختصاصی VIP"
+    ]
+  },
+  {
+    "Id": "plan-25k",
+    "Name": "چالش ۲۵,۰۰۰ دلاری",
+    "AccountSize": 25000,
+    "Price": 199,
+    "ProfitTargetPhase1": 8.0,
+    "ProfitTargetPhase2": 5.0,
+    "MaxDrawdown": 10.0,
+    "MaxDailyLoss": 5.0,
+    "TradingPeriod": "بدون محدودیت زمان",
+    "ProfitSplit": "۹۰٪ ثابت",
+    "Leverage": "1:100",
+    "MinTradingDays": 0,
+    "IsActive": true,
+    "Features": [
+      "حساب‌های اختصاصی بروکر معتبر",
+      "اسپرد بسیار پایین از ۰.۰ پیپ",
+      "برداشت سود به صورت کریپتو و تتر",
+      "برنامه رشد سرمایه (Scaling) تا ۲ میلیون دلار",
+      "مدیریت ریسک هوشمند داشبورد"
+    ]
+  },
+  {
+    "Id": "plan-50k",
+    "Name": "چالش ۵۰,۰۰۰ دلاری",
+    "AccountSize": 50000,
+    "Price": 349,
+    "ProfitTargetPhase1": 8.0,
+    "ProfitTargetPhase2": 5.0,
+    "MaxDrawdown": 10.0,
+    "MaxDailyLoss": 5.0,
+    "TradingPeriod": "بدون محدودیت زمان",
+    "ProfitSplit": "۹۰٪ ثابت",
+    "Leverage": "1:100",
+    "MinTradingDays": 0,
+    "IsActive": true,
+    "Features": [
+      "امکان بازگشت ۱۰۰٪ هزینه چالش پس از فاز ۲",
+      "سرعت بالای اجرای سفارشات (STP)",
+      "بدون مینی موم روز کاری اجباری",
+      "حداکثر افت سرمایه شناور واقعی",
+      "مشاوره روانشناسی و آنالیز معاملات"
+    ]
+  },
+  {
+    "Id": "plan-100k",
+    "Name": "چالش ۱۰۰,۰۰۰ دلاری",
+    "AccountSize": 100000,
+    "Price": 549,
+    "ProfitTargetPhase1": 8.0,
+    "ProfitTargetPhase2": 5.0,
+    "MaxDrawdown": 10.0,
+    "MaxDailyLoss": 5.0,
+    "TradingPeriod": "بدون محدودیت زمان",
+    "ProfitSplit": "۹۰٪ ثابت + پاداش performance",
+    "Leverage": "1:100",
+    "MinTradingDays": 0,
+    "IsActive": true,
+    "Features": [
+      "تامین سرمایه مستقیم فاندد",
+      "امکان معامله شاخص‌ها، طلا و رمزارزها",
+      "امکان افزایش سرمایه هر ۳ ماه ۲۵٪",
+      "مدیر حساب شخصی اختصاصی",
+      "امکان درخواست پرداخت ۲ روزه"
+    ]
+  },
+  {
+    "Id": "plan-200k",
+    "Name": "چالش ۲۰۰,۰۰۰ دلاری Legend",
+    "AccountSize": 200000,
+    "Price": 999,
+    "ProfitTargetPhase1": 8.0,
+    "ProfitTargetPhase2": 5.0,
+    "MaxDrawdown": 10.0,
+    "MaxDailyLoss": 5.0,
+    "TradingPeriod": "بدون محدودیت زمان",
+    "ProfitSplit": "۹۰٪ الی ۹۵٪ اختصاصی",
+    "Leverage": "1:100",
+    "MinTradingDays": 0,
+    "IsActive": true,
+    "Features": [
+      "بالاترین سطح سرمایه اولیه برای معامله‌گران حرفه‌ای",
+      "کارمزد صفر برای معامله جفت‌ارزها",
+      "برداشت آنلاین آنی سود بدون معطلی",
+      "عضویت در باشگاه VIP معامله‌گران ارشد",
+      "پشتیبانی ۲۴ ساعته مستقیم تلگرام و تلفنی"
+    ]
+  }
+]

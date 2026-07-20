@@ -1,0 +1,68 @@
+@model PropTrading.Web.DTOs.RegisterDto
+@{
+    ViewData["Title"] = "ثبت نام حساب کاربری جدید | PropRaiser";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+            <div class="glass-panel p-4 p-md-5" data-aos="zoom-in">
+                <div class="text-center mb-4">
+                    <div class="bg-gradient p-3 rounded-circle text-white d-inline-flex align-items-center justify-content-center mb-3" style="width: 50px; height: 50px; background: var(--gradient-primary);">
+                        <i class="fas fa-user-plus text-dark fs-4"></i>
+                    </div>
+                    <h3 class="fw-bold text-white mb-1">ایجاد حساب کاربری جدید</h3>
+                    <p class="text-muted small">به جامعه معامله‌گران موفق PropRaiser بپیوندید</p>
+                </div>
+
+                <form asp-controller="Account" asp-action="Register" method="post">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label asp-for="FullName" class="form-label text-muted small">نام و نام خانوادگی:</label>
+                            <input asp-for="FullName" class="form-control form-control-dark" placeholder="رضا محمدی" />
+                            <span asp-validation-for="FullName" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Email" class="form-label text-muted small">آدرس ایمیل معتبر:</label>
+                            <input asp-for="Email" class="form-control form-control-dark" placeholder="email@example.com" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="PhoneNumber" class="form-label text-muted small">شماره موبایل:</label>
+                            <input asp-for="PhoneNumber" class="form-control form-control-dark" placeholder="09121234567" />
+                            <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Password" class="form-label text-muted small">کلمه عبور:</label>
+                            <input asp-for="Password" type="password" class="form-control form-control-dark" placeholder="******" />
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="ConfirmPassword" class="form-label text-muted small">تکرار کلمه عبور:</label>
+                            <input asp-for="ConfirmPassword" type="password" class="form-control form-control-dark" placeholder="******" />
+                            <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-12 mt-4">
+                            <button type="submit" class="btn btn-cyan w-100 py-3 fw-bold">
+                                <i class="fas fa-check-circle me-2"></i> تکمیل ثبت نام و ورود
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <span class="text-muted small">قبلاً ثبت نام کرده‌اید؟</span>
+                        <a asp-controller="Account" asp-action="Login" class="text-cyan small fw-bold ms-1">وارد شوید</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

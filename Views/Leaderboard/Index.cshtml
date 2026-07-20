@@ -1,0 +1,71 @@
+@model PropTrading.Web.ViewModels.LeaderboardViewModel
+@{
+    ViewData["Title"] = "جدول رتبه‌بندی معامله‌گران | Leaderboard";
+}
+
+<section class="py-5">
+    <div class="container py-4">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="badge-glow mb-2">باشگاه قهرمانان</span>
+            <h1 class="display-5 fw-extrabold text-white mb-3">جدول رتبه‌بندی برترین معامله‌گران</h1>
+            <p class="text-muted fs-5 max-w-xl mx-auto" style="max-width: 700px;">آمار زنده بهترین معامله‌گران پلتفرم بر اساس سودآوری و وین ریت ماهانه</p>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div class="glass-panel p-3 mb-4" data-aos="fade-up">
+            <form method="get" asp-controller="Leaderboard" asp-action="Index" class="row g-2 align-items-center">
+                <div class="col-md-9">
+                    <div class="input-group">
+                        <span class="input-group-text bg-dark border-secondary text-muted"><i class="fas fa-search"></i></span>
+                        <input type="text" name="search" value="@Model.SearchTerm" class="form-control form-control-dark" placeholder="جستجوی نام معامله‌گر یا کشور..." />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-cyan w-100 fw-bold"><i class="fas fa-filter me-1"></i> فیلتر نتایج</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Leaderboard Table -->
+        <div class="glass-panel p-4" data-aos="fade-up">
+            <div class="table-responsive">
+                <table class="table table-dark-glass align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>رتبه</th>
+                            <th>معامله‌گر</th>
+                            <th>کشور</th>
+                            <th>حجم سرمایه ($)</th>
+                            <th>سود کل ($)</th>
+                            <th>بازدهی (%)</th>
+                            <th>Win Rate</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Traders)
+                        {
+                            <tr>
+                                <td>
+                                    <span class="badge @(item.Rank == 1 ? "bg-warning text-dark fw-bold" : item.Rank == 2 ? "bg-secondary text-white" : item.Rank == 3 ? "bg-amber text-dark" : "bg-dark text-cyan") border border-cyan px-3 py-2 fs-6">
+                                        #@item.Rank
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <i class="fas fa-user-shield text-cyan fa-lg"></i>
+                                        <strong class="text-white fs-6">@item.TraderName</strong>
+                                    </div>
+                                </td>
+                                <td><span class="text-muted">@item.Country</span></td>
+                                <td><span class="fw-bold text-white">$@item.AccountSize.ToString("N0")</span></td>
+                                <td><span class="fw-bold text-success">+$@item.TotalProfit.ToString("N0")</span></td>
+                                <td><span class="badge bg-success bg-opacity-20 text-success border border-success">+@item.ProfitPercentage٪</span></td>
+                                <td><span class="text-cyan fw-bold">@item.WinRate٪</span></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>

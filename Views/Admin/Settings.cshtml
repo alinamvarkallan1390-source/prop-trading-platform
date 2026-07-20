@@ -1,0 +1,71 @@
+@model PropTrading.Web.Models.SiteSettings
+@{
+    ViewData["Title"] = "تنظیمات عمومی سایت | Admin";
+}
+
+<div class="container py-4">
+    <div class="glass-panel p-4 max-w-lg mx-auto" style="max-width: 800px;">
+        <h4 class="fw-bold text-white mb-4"><i class="fas fa-cog text-cyan me-2"></i> مدیریت تنظیمات عمومی وب‌سایت</h4>
+
+        <form asp-controller="Admin" asp-action="Settings" method="post">
+            @Html.AntiForgeryToken()
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="SiteName" class="form-label text-muted small">عنوان اصلی سایت:</label>
+                    <input asp-for="SiteName" class="form-control form-control-dark" />
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="ContactEmail" class="form-label text-muted small">ایمیل پشتیبانی اصلی:</label>
+                    <input asp-for="ContactEmail" class="form-control form-control-dark" />
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="ContactPhone" class="form-label text-muted small">تلفن پشتیبانی:</label>
+                    <input asp-for="ContactPhone" class="form-control form-control-dark" />
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="TelegramChannel" class="form-label text-muted small">لینک کانال تلگرام:</label>
+                    <input asp-for="TelegramChannel" class="form-control form-control-dark" />
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="HeroTitle" class="form-label text-muted small">تیتر اصلی Hero (صفحه نخست):</label>
+                    <input asp-for="HeroTitle" class="form-control form-control-dark" />
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="HeroSubtitle" class="form-label text-muted small">زیرتیتر توضیحات Hero:</label>
+                    <textarea asp-for="HeroSubtitle" rows="3" class="form-control form-control-dark"></textarea>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="Address" class="form-label text-muted small">آدرس دفتر مرکزی:</label>
+                    <input asp-for="Address" class="form-control form-control-dark" />
+                </div>
+
+                <div class="col-md-4">
+                    <label asp-for="TotalPayouts" class="form-label text-muted small">مجموع سودهای واریزی ($):</label>
+                    <input asp-for="TotalPayouts" class="form-control form-control-dark" />
+                </div>
+
+                <div class="col-md-4">
+                    <label asp-for="TotalTraders" class="form-label text-muted small">تعداد معامله‌گران فعال:</label>
+                    <input asp-for="TotalTraders" class="form-control form-control-dark" />
+                </div>
+
+                <div class="col-md-4">
+                    <label asp-for="PassedChallenges" class="form-label text-muted small">چالش‌های موفقیت‌آمیز:</label>
+                    <input asp-for="PassedChallenges" class="form-control form-control-dark" />
+                </div>
+
+                <div class="col-12 d-flex justify-content-between mt-4">
+                    <a asp-controller="Admin" asp-action="Index" class="btn btn-glass"><i class="fas fa-arrow-right me-1"></i> بازگشت</a>
+                    <button type="submit" class="btn btn-cyan px-5 fw-bold"><i class="fas fa-save me-1"></i> بروزرسانی تنظیمات</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

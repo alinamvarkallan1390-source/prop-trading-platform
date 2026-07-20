@@ -1,0 +1,40 @@
+[
+  {
+    "Id": "usr-admin-1",
+    "FullName": "مدیر کل سیستم",
+    "Email": "admin@proptrading.ir",
+    "PasswordHash": "Admin@123456",
+    "PhoneNumber": "09121112233",
+    "Role": "Admin",
+    "ActiveChallengePlanId": "plan-100k",
+    "ActiveChallengeName": "چالش ۱۰۰,۰۰۰ دلاری",
+    "AccountBalance": 100000.0,
+    "InitialEquity": 100000.0,
+    "CurrentEquity": 107450.0,
+    "ProfitPercentage": 7.45,
+    "ChallengeStage": "مرحله ۱ (ارزیابی)",
+    "TotalTrades": 42,
+    "WinRate": 68.5,
+    "AvatarUrl": "/images/admin-avatar.png",
+    "CreatedAt": "2026-01-10T10:00:00Z"
+  },
+  {
+    "Id": "usr-trader-1",
+    "FullName": "رضا رضایی",
+    "Email": "user@proptrading.ir",
+    "PasswordHash": "User@123456",
+    "PhoneNumber": "09123456789",
+    "Role": "User",
+    "ActiveChallengePlanId": "plan-50k",
+    "ActiveChallengeName": "چالش ۵۰,۰۰۰ دلاری Elite",
+    "AccountBalance": 50000.0,
+    "InitialEquity": 50000.0,
+    "CurrentEquity": 53820.0,
+    "ProfitPercentage": 7.64,
+    "ChallengeStage": "مرحله ۱ (ارزیابی - در حال تکمیل)",
+    "TotalTrades": 28,
+    "WinRate": 71.4,
+    "AvatarUrl": "/images/user-avatar.png",
+    "CreatedAt": "2026-03-15T14:30:00Z"
+  }
+]

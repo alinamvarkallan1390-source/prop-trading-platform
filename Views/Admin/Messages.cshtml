@@ -1,0 +1,63 @@
+@model List<PropTrading.Web.Models.ContactMessage>
+@{
+    ViewData["Title"] = "پیام‌های تماس دریافتی | Admin";
+}
+
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold text-white mb-0"><i class="fas fa-envelope text-cyan me-2"></i> پیام‌های تماس دریافتی از کاربران</h3>
+        <a asp-controller="Admin" asp-action="Index" class="btn btn-glass btn-sm"><i class="fas fa-arrow-right me-1"></i> داشبورد</a>
+    </div>
+
+    <div class="glass-panel p-4">
+        <div class="table-responsive">
+            <table class="table table-dark-glass align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>نام فرستنده</th>
+                        <th>ایمیل</th>
+                        <th>تلفن</th>
+                        <th>موضوع</th>
+                        <th>متن پیام</th>
+                        <th>تاریخ ثبت</th>
+                        <th>وضعیت</th>
+                        <th>عملیات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var msg in Model)
+                    {
+                        <tr>
+                            <td><strong class="text-white">@msg.FullName</strong></td>
+                            <td><span class="text-muted small">@msg.Email</span></td>
+                            <td><span class="text-muted small">@msg.Phone</span></td>
+                            <td><span class="text-cyan fw-bold">@msg.Subject</span></td>
+                            <td><span class="text-muted small" style="max-width:250px; display:inline-block;">@msg.Message</span></td>
+                            <td><span class="text-muted small">@msg.CreatedAt.ToString("yyyy/MM/dd HH:mm")</span></td>
+                            <td>
+                                <span class="badge @(msg.IsRead ? "bg-secondary" : "bg-warning text-dark")">
+                                    @(msg.IsRead ? "بررسی شده" : "جدید")
+                                </span>
+                            </td>
+                            <td>
+                                <div class="d-flex gap-1">
+                                    @if (!msg.IsRead)
+                                    {
+                                        <form asp-controller="Admin" asp-action="MarkMessageRead" asp-route-id="@msg.Id" method="post">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-sm btn-success" title="تغییر وضعیت به بررسی شده"><i class="fas fa-check"></i></button>
+                                        </form>
+                                    }
+                                    <form asp-controller="Admin" asp-action="DeleteMessage" asp-route-id="@msg.Id" method="post" onsubmit="return confirm('آیا از حذف این پیام اطمینان دارید؟');">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-danger" title="حذف پیام"><i class="fas fa-trash-alt"></i></button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

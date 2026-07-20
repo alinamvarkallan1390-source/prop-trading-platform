@@ -1,0 +1,96 @@
+@model PropTrading.Web.ViewModels.AdminDashboardViewModel
+@{
+    ViewData["Title"] = "پنل مدیریت | Admin Panel";
+}
+
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-white mb-1"><i class="fas fa-user-shield text-warning me-2"></i> پنل مدیریت سیستم PropRaiser</h2>
+            <p class="text-muted small mb-0">مدیریت کاربران، چالش‌ها، پیام‌ها، اخبار و تنظیمات اصلی (نسخه In-Memory / JSON)</p>
+        </div>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-glass btn-sm"><i class="fas fa-globe me-1"></i> مشاهده وب‌سایت</a>
+    </div>
+
+    <!-- Admin Top Nav Pills -->
+    <div class="glass-panel p-2 mb-4 d-flex flex-wrap gap-2">
+        <a asp-controller="Admin" asp-action="Index" class="btn btn-cyan btn-sm"><i class="fas fa-tachometer-alt me-1"></i> داشبورد مدیریت</a>
+        <a asp-controller="Admin" asp-action="Users" class="btn btn-glass btn-sm"><i class="fas fa-users me-1"></i> مدیریت کاربران</a>
+        <a asp-controller="Admin" asp-action="Challenges" class="btn btn-glass btn-sm"><i class="fas fa-trophy me-1"></i> مدیریت چالش‌ها</a>
+        <a asp-controller="Admin" asp-action="Messages" class="btn btn-glass btn-sm position-relative">
+            <i class="fas fa-envelope me-1"></i> پیام‌های دریافتی
+            @if (Model.UnreadContactCount > 0)
+            {
+                <span class="badge bg-danger ms-1">@Model.UnreadContactCount</span>
+            }
+        </a>
+        <a asp-controller="Admin" asp-action="News" class="btn btn-glass btn-sm"><i class="fas fa-newspaper me-1"></i> مدیریت اخبار</a>
+        <a asp-controller="Admin" asp-action="Faqs" class="btn btn-glass btn-sm"><i class="fas fa-question-circle me-1"></i> مدیریت FAQ</a>
+        <a asp-controller="Admin" asp-action="Settings" class="btn btn-glass btn-sm"><i class="fas fa-cog me-1"></i> تنظیمات سایت</a>
+    </div>
+
+    <!-- Overview Stats -->
+    <div class="row g-3 mb-4">
+        <div class="col-lg-3 col-md-6">
+            <div class="glass-card p-3">
+                <div class="text-muted small mb-1">تعداد کاربران ثبت نام شده</div>
+                <div class="fs-3 fw-bold text-white">@Model.TotalUsersCount نفر</div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="glass-card p-3">
+                <div class="text-muted small mb-1">چالش‌های فعال سیستم</div>
+                <div class="fs-3 fw-bold text-cyan">@Model.TotalChallengesCount پلن</div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="glass-card p-3">
+                <div class="text-muted small mb-1">پیام‌های بررسی نشده</div>
+                <div class="fs-3 fw-bold text-warning">@Model.UnreadContactCount پیام</div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="glass-card p-3">
+                <div class="text-muted small mb-1">مقاله‌ها و اخبار ثبت شده</div>
+                <div class="fs-3 fw-bold text-success">@Model.TotalNewsCount مطلب</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Messages Preview -->
+    <div class="glass-panel p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold text-white mb-0"><i class="fas fa-inbox text-cyan me-2"></i> آخرین پیام‌های دریافتی از کاربران</h5>
+            <a asp-controller="Admin" asp-action="Messages" class="btn btn-glass btn-sm">مشاهده همه پیام‌ها</a>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-dark-glass align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>فرستنده</th>
+                        <th>ایمیل</th>
+                        <th>موضوع</th>
+                        <th>تاریخ</th>
+                        <th>وضعیت</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var msg in Model.RecentMessages)
+                    {
+                        <tr>
+                            <td><strong class="text-white">@msg.FullName</strong></td>
+                            <td><span class="text-muted small">@msg.Email</span></td>
+                            <td><span class="text-white">@msg.Subject</span></td>
+                            <td><span class="text-muted small">@msg.CreatedAt.ToString("yyyy/MM/dd HH:mm")</span></td>
+                            <td>
+                                <span class="badge @(msg.IsRead ? "bg-secondary" : "bg-warning text-dark")">
+                                    @(msg.IsRead ? "بررسی شده" : "جدید")
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
