@@ -82,6 +82,63 @@
     inset 0 0 55px rgba(179, 142, 36, 0.16);
 }
 
+/* 3D Royal Photo Book & Realistic Paper Stack Styling */
+.perspective-2400 {
+  perspective: 2400px;
+}
+
+.book-leather-cover {
+  background:
+    radial-gradient(circle at 50% 25%, #4a0b1d 0%, #26050e 65%, #120206 100%);
+  box-shadow:
+    0 40px 110px rgba(0, 0, 0, 0.88),
+    0 0 60px rgba(163, 29, 64, 0.35),
+    inset 0 0 0 2px rgba(212, 175, 55, 0.45),
+    inset 0 0 32px rgba(0, 0, 0, 0.75);
+}
+
+.book-pages-stack-right {
+  background: repeating-linear-gradient(
+    90deg,
+    #efe0c2 0px,
+    #d6be92 1.5px,
+    #f9f1df 3px
+  );
+}
+
+.book-pages-stack-left {
+  background: repeating-linear-gradient(
+    90deg,
+    #f9f1df 0px,
+    #d6be92 1.5px,
+    #efe0c2 3px
+  );
+}
+
+.book-spine-shadow {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(24, 6, 12, 0.22) 36%,
+    rgba(10, 2, 5, 0.62) 50%,
+    rgba(24, 6, 12, 0.22) 64%,
+    transparent 100%
+  );
+}
+
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.07) translate3d(-1%, -1%, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 7s ease-out forwards;
+}
+
 /* Masonry Columns with balanced spacing */
 .masonry-grid {
   column-count: 1;
@@ -118,6 +175,7 @@
 
 .backface-hidden {
   backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 /* Typewriter Blinking Cursor */
