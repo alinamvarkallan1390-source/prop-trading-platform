@@ -1,0 +1,206 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    font-family: 'Vazirmatn', 'Estedad', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    background-color: #070204;
+    color: #fbf5e8;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    background: radial-gradient(ellipse at 50% 0%, #24050e 0%, #0b0306 55%, #060103 100%);
+    overflow-x: hidden;
+    font-feature-settings: 'ss01';
+  }
+}
+
+/* Custom Luxury Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0305;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #7f1632 0%, #d4af37 100%);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #a31d40 0%, #f5e3af 100%);
+}
+
+/* Liquid Gold Typography & Borders */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #fff6dc 0%, #f3d78b 32%, #d4af37 62%, #fff2cc 85%, #b38e24 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-crimson-gold {
+  background: linear-gradient(120deg, #fff8e7 10%, #f5e3af 48%, #eb8ca4 85%, #d4af37 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.luxury-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(42, 8, 18, 0.62) 0%,
+    rgba(16, 4, 9, 0.78) 60%,
+    rgba(28, 6, 13, 0.66) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 175, 55, 0.24);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 245, 220, 0.14);
+}
+
+.parchment-paper {
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 253, 247, 0.96), rgba(247, 236, 214, 0.98) 65%, rgba(236, 219, 187, 0.99) 100%);
+  color: #2c1018;
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(179, 142, 36, 0.48),
+    inset 0 0 55px rgba(179, 142, 36, 0.16);
+}
+
+/* 3D Royal Photo Book & Realistic Paper Stack Styling */
+.perspective-2400 {
+  perspective: 2400px;
+}
+
+.book-leather-cover {
+  background:
+    radial-gradient(circle at 50% 25%, #4a0b1d 0%, #26050e 65%, #120206 100%);
+  box-shadow:
+    0 40px 110px rgba(0, 0, 0, 0.88),
+    0 0 60px rgba(163, 29, 64, 0.35),
+    inset 0 0 0 2px rgba(212, 175, 55, 0.45),
+    inset 0 0 32px rgba(0, 0, 0, 0.75);
+}
+
+.book-pages-stack-right {
+  background: repeating-linear-gradient(
+    90deg,
+    #efe0c2 0px,
+    #d6be92 1.5px,
+    #f9f1df 3px
+  );
+}
+
+.book-pages-stack-left {
+  background: repeating-linear-gradient(
+    90deg,
+    #f9f1df 0px,
+    #d6be92 1.5px,
+    #efe0c2 3px
+  );
+}
+
+.book-spine-shadow {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(24, 6, 12, 0.22) 36%,
+    rgba(10, 2, 5, 0.62) 50%,
+    rgba(24, 6, 12, 0.22) 64%,
+    transparent 100%
+  );
+}
+
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.07) translate3d(-1%, -1%, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 7s ease-out forwards;
+}
+
+/* Masonry Columns with balanced spacing */
+.masonry-grid {
+  column-count: 1;
+  column-gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .masonry-grid {
+    column-count: 2;
+    column-gap: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .masonry-grid {
+    column-count: 3;
+    column-gap: 1.75rem;
+  }
+}
+
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1.5rem;
+}
+
+/* 3D Perspective Utilities */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Typewriter Blinking Cursor */
+@keyframes blinkGold {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.cursor-gold {
+  display: inline-block;
+  width: 2.5px;
+  height: 1.05em;
+  background: linear-gradient(180deg, #fff5d6, #d4af37);
+  margin-right: 4px;
+  vertical-align: -0.15em;
+  animation: blinkGold 0.9s infinite;
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

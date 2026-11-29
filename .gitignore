@@ -1,8 +1,7 @@
-bin/
-obj/
-.vs/
-.idea/
-.vscode/
-*.user
-*.suo
-*.lock.json
+node_modules
+dist
+dist-ssr
+*.local
+.env.local
+.DS_Store
+Unselected files
