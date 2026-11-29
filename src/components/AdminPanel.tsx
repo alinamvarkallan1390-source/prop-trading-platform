@@ -72,7 +72,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   const [newPhotoDate, setNewPhotoDate] = useState('');
 
   // New Memory Card form
-  const [newMemImage, setNewMemImage] = useState('/images/gallery-roses-embrace.jpg');
+  const [newMemImage, setNewMemImage] = useState('/images/real-portrait-03.jpg');
   const [newMemDate, setNewMemDate] = useState('');
   const [newMemTitle, setNewMemTitle] = useState('');
   const [newMemQuote, setNewMemQuote] = useState('');
@@ -208,7 +208,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     }
     const item: MemoryCardItem = {
       id: `mem-${Date.now()}`,
-      imageUrl: newMemImage.trim() || '/images/gallery-roses-embrace.jpg',
+      imageUrl: newMemImage.trim() || '/images/real-portrait-03.jpg',
       date: newMemDate.trim() || 'خاطره ماندگار',
       title: newMemTitle.trim() || 'لحظه‌ای ناب کنار مامان',
       quote: newMemQuote.trim() || 'تو زیباترین آرامش زندگی منی ❤️',

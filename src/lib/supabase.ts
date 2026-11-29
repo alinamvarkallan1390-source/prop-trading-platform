@@ -10,7 +10,7 @@ const SUPABASE_ANON_KEY =
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-const LOCAL_STORAGE_KEY = 'formom_site_config_v2';
+const LOCAL_STORAGE_KEY = 'formom_site_config_v3';
 const LOCAL_PIN_KEY = 'formom_admin_pin_v1';
 
 function mergeWithDefaults(partial: Partial<SiteConfig> | null | undefined): SiteConfig {
