@@ -177,16 +177,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ config, projectName })
 
         {/* Left Column (RTL): Featured Royal Portrait Medallion */}
         <div className="lg:col-span-6 flex justify-center">
-          <div ref={portraitRef} className="relative w-full max-w-[560px] sm:max-w-[600px]">
+          <div ref={portraitRef} className="relative w-full max-w-[390px] sm:max-w-[440px]">
             {/* Outer Golden Halo Ring */}
             <div className="absolute -inset-3 rounded-[2.2rem] bg-gradient-to-tr from-crimson-700/50 via-gold-400/45 to-crimson-800/50 blur-xl opacity-80" />
 
             <div className="relative rounded-[2rem] p-2.5 bg-gradient-to-b from-gold-300/60 via-gold-600/25 to-crimson-800/60 shadow-2xl">
-              <div className="relative rounded-[1.6rem] overflow-hidden bg-obsidian-950">
+              <div className="relative rounded-[1.6rem] overflow-hidden bg-obsidian-950 aspect-[4/5]">
                 <img
                   src={config.featuredImage}
                   alt={config.featuredCaption}
-                  className="w-full h-auto max-h-[520px] object-cover object-center block"
+                  className="w-full h-full object-cover object-top block"
                   loading="eager"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#090204] via-transparent to-transparent opacity-75" />
