@@ -135,9 +135,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ config, projectName })
       </header>
 
       {/* Main Hero Grid */}
-      <div className="relative z-10 max-w-7xl w-full mx-auto my-auto py-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div className="relative z-10 max-w-7xl w-full mx-auto my-auto py-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
         {/* Right Column (RTL): Grand Typography */}
-        <div className="lg:col-span-7 text-center lg:text-right space-y-7">
+        <div className="lg:col-span-6 text-center lg:text-right space-y-7">
           <div className="hero-fade-up inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-crimson-950/80 border border-gold-400/35 text-gold-200 text-xs sm:text-sm">
             <Sparkles className="w-3.5 h-3.5 text-gold-400" />
             <span>{config.badge}</span>
@@ -176,21 +176,21 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ config, projectName })
         </div>
 
         {/* Left Column (RTL): Featured Royal Portrait Medallion */}
-        <div className="lg:col-span-5 flex justify-center">
-          <div ref={portraitRef} className="relative w-full max-w-[370px] sm:max-w-[410px]">
+        <div className="lg:col-span-6 flex justify-center">
+          <div ref={portraitRef} className="relative w-full max-w-[560px] sm:max-w-[600px]">
             {/* Outer Golden Halo Ring */}
             <div className="absolute -inset-3 rounded-[2.2rem] bg-gradient-to-tr from-crimson-700/50 via-gold-400/45 to-crimson-800/50 blur-xl opacity-80" />
 
             <div className="relative rounded-[2rem] p-2.5 bg-gradient-to-b from-gold-300/60 via-gold-600/25 to-crimson-800/60 shadow-2xl">
-              <div className="relative rounded-[1.6rem] overflow-hidden bg-obsidian-950 aspect-[4/5]">
+              <div className="relative rounded-[1.6rem] overflow-hidden bg-obsidian-950">
                 <img
                   src={config.featuredImage}
                   alt={config.featuredCaption}
-                  className="w-full h-full object-cover object-top"
+                  className="w-full h-auto max-h-[520px] object-cover object-center block"
                   loading="eager"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#090204] via-transparent to-transparent opacity-80" />
-                <div className="absolute bottom-4 inset-x-4 text-center">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#090204] via-transparent to-transparent opacity-75" />
+                <div className="absolute bottom-3.5 inset-x-4 text-center">
                   <span className="inline-block px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-obsidian-950/75 backdrop-blur-md border border-gold-400/40 text-gold-100">
                     {config.featuredCaption}
                   </span>

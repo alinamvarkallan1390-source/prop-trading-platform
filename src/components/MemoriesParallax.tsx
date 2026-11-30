@@ -65,12 +65,12 @@ const TiltMemoryCard: React.FC<{ item: MemoryCardItem; index: number }> = ({
             />
 
             {/* Card Image */}
-            <div className="relative rounded-2xl overflow-hidden aspect-[16/11] bg-obsidian-950 mb-5">
+            <div className="relative rounded-2xl overflow-hidden bg-obsidian-950 mb-5">
               <img
                 src={item.imageUrl}
                 alt={item.title}
                 loading="lazy"
-                className="w-full h-full object-cover object-top transform group-hover:scale-105 transition-transform duration-700"
+                className="w-full h-auto object-cover object-center transform group-hover:scale-105 transition-transform duration-700 block"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0b0205]/85 via-transparent to-transparent" />
 

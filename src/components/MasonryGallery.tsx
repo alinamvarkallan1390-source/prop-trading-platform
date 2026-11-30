@@ -500,20 +500,28 @@ export const MasonryGallery: React.FC<MasonryGalleryProps> = ({ config }) => {
                     aria-label="برای ورق زدن صفحه کلیک کنید"
                     className="relative bg-[#140409] p-4 sm:p-6 flex items-center justify-center cursor-pointer group overflow-hidden z-10"
                   >
-                    <div className="relative w-full h-[360px] sm:h-[460px] rounded-xl overflow-hidden border-2 border-gold-400/55 shadow-[0_14px_45px_rgba(0,0,0,0.8)] bg-obsidian-950">
+                    <div className="relative w-full h-[320px] sm:h-[440px] rounded-xl overflow-hidden border-2 border-gold-400/55 shadow-[0_14px_45px_rgba(0,0,0,0.8)] bg-obsidian-950 flex items-center justify-center">
                       {spreadLeftItem && (
-                        <img
-                          key={spreadLeftItem.id}
-                          src={spreadLeftItem.url}
-                          alt={spreadLeftItem.caption}
-                          className="w-full h-full object-cover object-top animate-ken-burns"
-                        />
+                        <>
+                          <img
+                            src={spreadLeftItem.url}
+                            alt=""
+                            aria-hidden="true"
+                            className="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-45"
+                          />
+                          <img
+                            key={spreadLeftItem.id}
+                            src={spreadLeftItem.url}
+                            alt={spreadLeftItem.caption}
+                            className="relative z-10 w-full h-full object-contain animate-ken-burns"
+                          />
+                        </>
                       )}
 
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
+                      <div className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
 
                       {/* Corner Page-Curl Hint */}
-                      <div className="absolute bottom-3 left-3 px-3 py-1.5 rounded-full bg-obsidian-950/80 backdrop-blur-md border border-gold-400/45 text-[11px] font-bold text-gold-200 flex items-center gap-1.5">
+                      <div className="absolute bottom-3 left-3 z-30 px-3 py-1.5 rounded-full bg-obsidian-950/80 backdrop-blur-md border border-gold-400/45 text-[11px] font-bold text-gold-200 flex items-center gap-1.5">
                         <span>کلیک برای ورق زدن</span>
                         <ChevronLeft className="w-3.5 h-3.5 text-gold-400" />
                       </div>
@@ -527,7 +535,7 @@ export const MasonryGallery: React.FC<MasonryGalleryProps> = ({ config }) => {
                           setActiveIndex(bookIndex);
                         }}
                         aria-label="بزرگ‌نمایی تمام‌صفحه"
-                        className="absolute top-3 left-3 w-9 h-9 rounded-full bg-obsidian-950/80 backdrop-blur-md border border-gold-400/45 text-gold-200 hover:bg-crimson-800 flex items-center justify-center transition-all"
+                        className="absolute top-3 left-3 z-30 w-9 h-9 rounded-full bg-obsidian-950/80 backdrop-blur-md border border-gold-400/45 text-gold-200 hover:bg-crimson-800 flex items-center justify-center transition-all"
                       >
                         <Expand className="w-4 h-4" />
                       </button>
@@ -570,15 +578,21 @@ export const MasonryGallery: React.FC<MasonryGalleryProps> = ({ config }) => {
                       >
                         {/* Front Face of Turning Leaf */}
                         <div className="absolute inset-0 backface-hidden overflow-hidden bg-[#16040a] p-4 sm:p-6 flex items-center justify-center border border-gold-400/50">
-                          <div className="relative w-full h-full rounded-xl overflow-hidden border border-gold-400/40">
+                          <div className="relative w-full h-full rounded-xl overflow-hidden border border-gold-400/40 bg-obsidian-950 flex items-center justify-center">
                             <img
                               src={turningFromItem.url}
                               alt=""
-                              className="w-full h-full object-cover object-top"
+                              aria-hidden="true"
+                              className="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-45"
+                            />
+                            <img
+                              src={turningFromItem.url}
+                              alt=""
+                              className="relative z-10 w-full h-full object-contain"
                             />
                             {/* Moving Golden Paper Curl Highlight */}
                             <div
-                              className="absolute inset-0"
+                              className="absolute inset-0 z-20"
                               style={{
                                 background:
                                   'linear-gradient(90deg, rgba(255,244,214,0.28) 0%, transparent 45%, rgba(0,0,0,0.48) 100%)',
